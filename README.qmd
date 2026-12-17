@@ -11,6 +11,18 @@ format:
     toc: true
     toc-depth: 2
     number-sections: true
+    # Long file names in inline code and long lines in code blocks ran past the margin:
+    # allow a break after every underscore, let URLs break anywhere, and wrap code blocks.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
+        \sloppy
+        \usepackage{fvextra}
+        \fvset{breaklines, breakanywhere}
+        \DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines, breakanywhere}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines, commandchars=\\\{\}}
 execute:
   echo: false
   warning: false
@@ -504,9 +516,9 @@ gt |>
   ) |>
   latex_only(\(k) k |>
     kable_styling(latex_options = "repeat_header", font_size = 6) |>
-    column_spec(1, width = "2.5cm") |>
-    column_spec(2, width = "3.5cm") |>
-    column_spec(6, width = "6cm"))
+    column_spec(1, width = "2cm") |>
+    column_spec(2, width = "2.6cm") |>
+    column_spec(6, width = "4.4cm"))
 ```
 
 ```{r fault_counts, include=FALSE}

@@ -1,6 +1,6 @@
 # Active Maintenance Report: coppock_guess_ternovski_2016
 
-2026-11-14
+2026-12-16
 
 - [Summary](#summary)
   - [Does the deposited archive run?](#does-the-deposited-archive-run)
@@ -24,7 +24,10 @@
 - [In-text claims](#in-text-claims)
 - [R environment](#r-environment)
 
-**Archived at Zenodo:** [doi:10.5281/zenodo.24168358](https://doi.org/10.5281/zenodo.24168358). This DOI always resolves to the latest release of the maintained version.
+**Archived at Zenodo:**
+[doi:10.5281/zenodo.24168358](https://doi.org/10.5281/zenodo.24168358).
+This DOI always resolves to the latest release of the maintained
+version.
 
 This repository holds the actively maintained replication code for
 Coppock, Guess and Ternovski (2016), together with the reproducibility
@@ -641,7 +644,7 @@ maintained rewrite produces.
 |:----------|:-----------------------|
 | R version | 4.6.1                  |
 | Platform  | aarch64-apple-darwin23 |
-| Date run  | 2026-11-14             |
+| Date run  | 2026-12-16             |
 
 | Package      | Version    |
 |:-------------|:-----------|
