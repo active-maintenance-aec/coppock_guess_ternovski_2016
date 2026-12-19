@@ -127,6 +127,29 @@ entries <- tribble(
   paste("Crossref, doi 10.1037/0022-3514.82.3.434, gives the article's pages as 434 to",
         "447. The entries around it on the page print full ranges."),
   "",
+  NA_character_,
+
+  # Entries 5 and 6 were added 2026-12-18, after the note was public, so they take the next
+  # free numbers.
+  5, "bibliographic", "reference_audit", "brief",
+  "The title of Gerber and Green (2000) is printed with an extra word",
+  "p. 127",
+  "The effects of [[personal canvassing]], telephone calls, and direct mail on voter turnout: A field experiment.",
+  "The effects of [[canvassing]], telephone calls, and direct mail on voter turnout: A field experiment.",
+  paste("The article in the *American Political Science Review* 94(3) is titled \"The Effects",
+        "of Canvassing, Telephone Calls, and Direct Mail on Voter Turnout: A Field",
+        "Experiment\" (Crossref, doi 10.2307/2585837, and JSTOR's record of the article)."),
+  "",
+  NA_character_,
+
+  6, "bibliographic", "reference_audit", "brief",
+  "The Porter and Whitcomb reference prints the wrong volume",
+  "p. 128",
+  "Public Opinion Quarterly, [[63]], 579--588.",
+  "Public Opinion Quarterly, [[67]], 579--588.",
+  paste("Crossref, doi 10.1086/378964, gives the article as volume 67, issue 4, pages 579",
+        "to 588. The year and the pages are as printed."),
+  "",
   NA_character_
 ) |>
   mutate(across(c(title, published, corrected, note, claim_ids, corrected_values),
@@ -186,7 +209,7 @@ stopifnot(
 bold <- function(x) str_replace_all(x, "\\[\\[(.*?)\\]\\]", "**\\1**")
 ```
 
-This note lists `r spell(nrow(entries))` corrections to "When Treatments Are Tweets: A Network Mobilization Experiment over Twitter," published in *Political Behavior* 38(1):105--128, doi [10.1007/s11109-015-9308-6](https://doi.org/10.1007/s11109-015-9308-6). **None of the four changes any conclusion of the paper**, and none touches an estimate: every coefficient, standard error, p-value and mean in the article and its online appendix reproduces from the deposited replication archive ([10.7910/DVN/29548](https://doi.org/10.7910/DVN/29548)). One is a row label in an appendix table whose values are right, two are in the reference list (a word missing a letter and a page range cut to its first page), and one is a misspelled word in the row label of a table whose values are right.
+This note lists `r spell(nrow(entries))` corrections to "When Treatments Are Tweets: A Network Mobilization Experiment over Twitter," published in *Political Behavior* 38(1):105--128, doi [10.1007/s11109-015-9308-6](https://doi.org/10.1007/s11109-015-9308-6). **None of the `r spell(nrow(entries))` changes any conclusion of the paper**, and none touches an estimate: every coefficient, standard error, p-value and mean in the article and its online appendix reproduces from the deposited replication archive ([10.7910/DVN/29548](https://doi.org/10.7910/DVN/29548)). One is a row label in an appendix table whose values are right, four are in the reference list (a word missing a letter, a page range cut to its first page, a title with an extra word, and a wrong volume number), and one is a misspelled word in the row label of a table whose values are right.
 
 Every number quoted below is computed from the deposited archive at the time this document is rendered. The code and output supporting the corrections are at [github.com/active-maintenance-aec/coppock_guess_ternovski_2016](https://github.com/active-maintenance-aec/coppock_guess_ternovski_2016).
 
@@ -211,14 +234,14 @@ cat("\n\n## ", e$entry, ". ", e$title, "\n\nPublished, ",
 
 # The reference list
 
-The two entries below correct the article's reference list. Both were found by an audit that sends every printed entry whole to Crossref and checks the authoritative record back into it, and each is verified against the record named in its note. No cited work is missing and no citation in the text points at the wrong work.
+The four entries below correct the article's reference list. Entries 3 and 4 were found by an audit that sends every printed entry whole to Crossref and checks the authoritative record back into it, and entries 5 and 6 by comparing the printed references with the cited works' records. Each is verified against the record named in its note. No cited work is missing and no citation in the text points at the wrong work.
 
 ```{r reference-entries, results="asis"}
 walk(entries$entry[entries$source == "reference_audit"], function(n) {
   e <- entries |> filter(entry == n)
   cat("\n\n## ", e$entry, ". ", e$title, "\n\nPublished, ",
       str_remove(e$location, "^published "), ":\n\n> ", bold(e$published),
-      "\n\nCorrected:\n\n> ", e$corrected, "\n\n", e$note, "\n", sep = "")
+      "\n\nCorrected:\n\n> ", bold(e$corrected), "\n\n", e$note, "\n", sep = "")
 })
 ```
 

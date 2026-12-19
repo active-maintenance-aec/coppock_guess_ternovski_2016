@@ -1,6 +1,6 @@
 # Active Maintenance Report: coppock_guess_ternovski_2016
 
-2026-12-16
+2026-12-18
 
 - [Summary](#summary)
   - [Does the deposited archive run?](#does-the-deposited-archive-run)
@@ -277,23 +277,27 @@ row is days on Twitter, the values are right, and the label is a slip.
 The maintained rewrite labels it “Days on Twitter” and the ground truth
 records the values as matching.
 
-Two entries of the reference list are wrong, and no ground truth row
-reaches them: the article gives the title of Bryan et al. (2011) as
-“Motivating voter turnout by invoking the sel”, where the last word is
-“self”, and the pages of Verplanken and Holland (2002) as “434”, the
-first page of a range that runs to 447. Both were found by an audit that
-sends every printed reference entry whole to Crossref and checks the
-authoritative record back into it. Its first run flagged one other entry
-here, for a page range printed without its dash. That one is a false
-positive: the entry reads “pp. 12,653–12,656” on the page, with the dash
-present and the thousands separators the journal’s style uses.
+Four entries of the reference list are wrong, and no ground truth row
+reaches them. Two of them were found by an audit that sends every
+printed reference entry whole to Crossref and checks the authoritative
+record back into it: the article gives the title of Bryan et al. (2011)
+as “Motivating voter turnout by invoking the sel”, where the last word
+is “self”, and the pages of Verplanken and Holland (2002) as “434”, the
+first page of a range that runs to 447. The audit’s first run flagged
+one other entry here, for a page range printed without its dash. That
+one is a false positive: the entry reads “pp. 12,653–12,656” on the
+page, with the dash present and the thousands separators the journal’s
+style uses. The other two were found by comparing the printed references
+with the cited works’ records: the title of Gerber and Green (2000) has
+an extra word (“personal canvassing” for “canvassing”), and Porter and
+Whitcomb (2003) is in volume 67 of *Public Opinion Quarterly*, not 63.
 
 Table 8 also misspells “encouragement” in the label of its constant,
 where Table 5 prints the same label correctly. The values beneath it are
 as published.
 
 All of these are set out in `coppock_guess_ternovski_2016_errata.pdf` at
-the root of this repository, as four numbered entries whose values are
+the root of this repository, as six numbered entries whose values are
 computed from the pipeline when the document is rendered. None changes a
 conclusion.
 
@@ -644,7 +648,7 @@ maintained rewrite produces.
 |:----------|:-----------------------|
 | R version | 4.6.1                  |
 | Platform  | aarch64-apple-darwin23 |
-| Date run  | 2026-12-16             |
+| Date run  | 2026-12-18             |
 
 | Package      | Version    |
 |:-------------|:-----------|
